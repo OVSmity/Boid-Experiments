@@ -10,6 +10,7 @@ size = Vector2(7, 4)
 size = Vector2(49.6667, 31)
 
 [node name="Boid" type="Area2D" groups=["boid"]]
+texture_filter = 1
 scale = Vector2(3, 3)
 script = ExtResource("1_rwlh6")
 

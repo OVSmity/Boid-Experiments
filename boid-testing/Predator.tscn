@@ -28,6 +28,7 @@ position = Vector2(14.1667, 0.833334)
 shape = SubResource("RectangleShape2D_7x0tw")
 
 [node name="rayFolder" type="Node2D" parent="."]
+texture_filter = 1
 
 [node name="RayCast2D" type="RayCast2D" parent="rayFolder"]
 target_position = Vector2(32, 5)
