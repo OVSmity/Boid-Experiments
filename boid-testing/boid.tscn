@@ -1,0 +1,47 @@
+[gd_scene load_steps=5 format=3 uid="uid://dlr856jkcw6an"]
+
+[ext_resource type="Script" uid="uid://bgtakcmchgkoi" path="res://boid.gd" id="1_rwlh6"]
+[ext_resource type="Texture2D" uid="uid://chlyxppnql76i" path="res://BoidImage.png" id="2_dg2sk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i75ld"]
+size = Vector2(7, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7x0tw"]
+size = Vector2(49.6667, 31)
+
+[node name="Boid" type="Area2D" groups=["boid"]]
+scale = Vector2(3, 3)
+script = ExtResource("1_rwlh6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.0345188, 0.025)
+texture = ExtResource("2_dg2sk")
+
+[node name="body" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_i75ld")
+
+[node name="Vision Area" type="Area2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vision Area"]
+position = Vector2(14.1667, 0.833334)
+shape = SubResource("RectangleShape2D_7x0tw")
+
+[node name="rayFolder" type="Node2D" parent="."]
+
+[node name="RayCast2D" type="RayCast2D" parent="rayFolder"]
+target_position = Vector2(32, 5)
+collide_with_areas = true
+
+[node name="RayCast2D2" type="RayCast2D" parent="rayFolder"]
+target_position = Vector2(14, -14)
+
+[node name="RayCast2D3" type="RayCast2D" parent="rayFolder"]
+target_position = Vector2(9, 15)
+
+[node name="RayCast2D4" type="RayCast2D" parent="rayFolder"]
+target_position = Vector2(29, -4)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="Vision Area" to="." method="_on_vision_area_area_entered"]
+[connection signal="area_exited" from="Vision Area" to="." method="_on_vision_area_area_exited"]
